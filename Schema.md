@@ -1,0 +1,133 @@
+# Schema / Process
+
+Schema defines whole process, all [[states|States]], [[events|Events]] that bind them and [[commands|Commands]] that define behaviour.
+
+Adapters convert custom formats to object aggregate - `Process` contains `State` instances.
+States may contain multiple `Event` objects, and those contain callable commands and information where to go when commands are executed successfully and where when they fail.
+ 
+By default, state machine comes with `ArrayAdapter` that converts PHP array into process aggregate.
+Located below is schema of sample order processing - as rendered graph and as definition for `ArrayAdapter`
+
+![](schema.png)
+
+```
+return [
+    'name' => 'testSchema',
+    'subjectClass' => '\stdClass',
+    'initialState' => 'new',
+    'states' => [
+        [
+            'name' => 'new',
+            'events' => [
+                [
+                    'name' => 'process',
+                    'targetState' => 'checkWarehouse',
+                ]
+            ],
+        ],
+        [
+            'name' => 'checkWarehouse',
+            'events' => [
+                [
+                    'name' => \StateMachine\Process::ON_STATE_WAS_SET,
+                    'targetState' => 'awaitingPayment',
+                    'errorState' => 'productMissing',
+                ]
+            ]
+        ],
+        [
+            'name' => 'productMissing',
+            'events' => [
+                [
+                    'name' => 'customerResigns',
+                    'targetState' => 'canceledByCustomer',
+                ],
+                [
+                    'name' => 'orderChanged',
+                    'targetState' => 'checkWarehouse',
+                ]
+            ]
+
+        ],
+        [
+            'name' => 'awaitingPayment',
+            'events' => [
+                [
+                    'name' => 'paymentReceived',
+                    'targetState' => 'processing',
+                ],
+                [
+                    'name' => 'paymentDenied',
+                    'targetState' => 'canceledByShop',
+                ],
+                [
+                    'name' => 'onTimeOut',
+                    'timeout' => new \DateInterval('P14D'),
+                    'targetState' => 'canceledByShop',
+                ]
+            ]
+        ],
+        [
+            'name' => 'processing',
+            'events' => [
+                [
+                    'name' => 'shipping',
+                    'targetState' => 'shipped',
+                    'errorState' => 'processing',
+                ],
+            ]
+        ],
+        [
+            'name' => 'shipped',
+            'events' => [
+                [
+                    'name' => 'onTimeOut',
+                    'timeout' => new \DateInterval('P31D'),
+                    'targetState' => 'finished',
+                ],
+                [
+                    'name' => 'refund',
+                    'targetState' => 'refund',
+                ],
+            ]
+        ],
+        [
+            'name' => 'refund',
+            'flags' => [
+                'wasRefunded' => 'TRUE'
+            ],
+            'events' => [
+                [
+                    'name' => 'wrongProduct',
+                    'targetState' => 'checkWarehouse',
+                ],
+                [
+                    'name' => 'canceled',
+                    'targetState' => 'canceledByCustomer',
+                ]
+            ]
+        ],
+        [
+            'name' => 'finished',
+        ],
+        [
+            'name' => 'canceledByCustomer',
+            'events' => [
+                [
+                    'name' => \StateMachine\Process::ON_STATE_WAS_SET,
+                    'targetState' => 'finished',
+                ]
+            ]
+        ],
+        [
+            'name' => 'canceledByShop',
+            'events' => [
+                [
+                    'name' => \StateMachine\Process::ON_STATE_WAS_SET,
+                    'targetState' => 'finished',
+                ]
+            ]
+        ]
+    ]
+];
+```

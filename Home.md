@@ -6,18 +6,18 @@
 [![License](https://poser.pugx.org/potfur/statemachine/license.svg)](https://packagist.org/packages/potfur/statemachine)
 
 StateMachine is an implementation of _non-deterministic finite automata_ (this can be also subsumed under _state pattern_ implementation).
-In different words - machine will move _context_ from one state to another, depending on result of executed _commands_.
+In different words - machine will move [[context|Payload]] from one state to another, depending on result of executed [[commands|Commands].
 
 StateMachine can be used to describe order & payment processing, newsletter opt-in process, customer registration - anything not trivial.
-In such case order becomes _context_, _states_ represent all stages of order processing and _commands_ will execute all those things like generating invoices, sending mails etc.
+In such case order becomes [[context|Payload]], [[states|States]] represent all stages of order processing and [[commands|Commands]] will execute all those things like generating invoices, sending mails etc.
 
 Pros:
  + improves decoupling (also decoupling from framework)
- + _state_ specific behaviour is described by simple _commands_ and not as monolithic classes,
- + _process_ and _states_ can be easily modified,
- + _commands_ can be shared between _states_, _processes_ and _contexts_
+ + [[state|States]] specific behaviour is described by simple [[commands|Commands]] and not as monolithic classes,
+ + [[process|Schema]] and [[states|States]] can be easily modified,
+ + [[commands|Commands]] can be shared between [[states|States]], [[process|Schema]] and [[context|Payload]]
 
 Cons:
- - scatters behaviour to other objects that are not necessary connected to _context_
+ - scatters behaviour to other objects that are not necessary connected to [[context|Payload]]
  - can lead to code duplication
- - _context_ can end in undefined (eg. removed) _state_
+ - [[context|Payload]] can end in undefined (eg. removed) [[state|States]]
