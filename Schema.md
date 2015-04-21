@@ -7,11 +7,16 @@ States may contain multiple `Event` objects, and those contain callable commands
  
 By default, state machine comes with `ArrayAdapter` that converts PHP array into process aggregate.
 Located below is schema of sample order processing - as rendered graph and as definition for `ArrayAdapter`
+By default: 
+ * states are represented by gray ellipses,
+ * green are `targetState` paths/edges,
+ * red are `errorState` paths/edges,
+ * small blue text in states are `flags`
 
-![](schema.png)
+![](https://github.com/potfur/statemachine/wiki/schema.png)
 
-```
-return [
+```php
+$schema [
     'name' => 'testSchema',
     'subjectClass' => '\stdClass',
     'initialState' => 'new',
@@ -131,3 +136,13 @@ return [
     ]
 ];
 ```
+
+## Adapters
+
+State machine comes with array adapter - class that converts above schema into process aggregate.
+
+```
+$adapter = new ArrayAdapter($schema);
+```
+
+If other format is needed, eg. YAML or XML - an adapter implementing `AdapterInterface` needs to be written. 
