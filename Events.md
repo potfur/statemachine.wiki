@@ -41,3 +41,33 @@ This allows for creating events that are executed periodically, at certain date 
 Timeout can be defined as:
  * \DateInterval and it will be executed at them moment when context entered state + interval value,
  * \DateTime instance - this means it will be executed after set date (latency depends on how often [[StateMachine::resolveTimeouts|StateMachine]]` is called).
+
+## Triggering events
+
+In most cases events are triggered manually by calling `triggerEvent` method from controllers, services etc.
+
+```php
+$machine = new StateMachine($adapter, $payloadHandler, $timeoutHandler, $lockHandler);
+$machine->triggerEvent('event', 'identifier');
+```
+
+Or trough factory:
+
+```php
+$factory->triggerEvent('mySchema', 'event', 'identifier);
+```
+
+But to trigger `onTimeOut` events different method needs to be called - `resolveTimeouts`.
+Usually for that a cron job is defined, that executes this command every minute or so.
+
+```php
+$machine = new StateMachine($adapter, $payloadHandler, $timeoutHandler, $lockHandler);
+$machine->resolveTimeouts();
+```
+
+And factory way:
+
+```php
+$result = $factory->resolveTimeouts('mySchema');
+$result = $factory->resolveTimeouts(['mySchema', 'otherSchema']);
+```

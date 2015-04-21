@@ -13,14 +13,14 @@ $definition = function () {
 	return new StateMachine($this->adapter, $this->payloadHandler, $this->timeoutHandler, $this->lockHandler);
 };
 	
-	$facade = new Factory();
-    $facade->register('mySchema', $definition);
+$factory = new Factory();
+$factory->register('mySchema', $definition);
 ```
     
 After registering state machine definition in factory, its easy to trigger events/resolve timeouts:
     
 ```php
-    $result = $facade->triggerEvent('mySchema');
-    $result = $facade->resolveTimeouts('mySchema');
-    $result = $facade->resolveTimeouts(['mySchema', 'otherSchema']);
+    $result = $factory->triggerEvent('mySchema', 'event', 'identifier);
+    $result = $factory->resolveTimeouts('mySchema');
+    $result = $factory->resolveTimeouts(['mySchema', 'otherSchema']);
 ```
