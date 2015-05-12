@@ -66,7 +66,7 @@ $schema [
                     'targetState' => 'canceledByShop',
                 ],
                 [
-                    'name' => 'onTimeOut',
+                    'name' => 'onTimeout',
                     'timeout' => new \DateInterval('P14D'),
                     'targetState' => 'canceledByShop',
                 ]
@@ -86,7 +86,7 @@ $schema [
             'name' => 'shipped',
             'events' => [
                 [
-                    'name' => 'onTimeOut',
+                    'name' => 'onTimeout',
                     'timeout' => new \DateInterval('P31D'),
                     'targetState' => 'finished',
                 ],

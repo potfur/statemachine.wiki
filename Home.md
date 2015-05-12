@@ -64,3 +64,11 @@ This will be enough to render process as `PNG` or `SVG` using `Renderer` (requir
 
 But not enough to execute run.
 To work, state machine requires also tree [[handlers|Handlers]] to read/store `Customer` entity, write timeouts and lock processed entities.
+
+
+## Full potential
+
+State machine events can be triggered manually - every time user does something, program will trigger some event and move context to next state.
+But to use the full potential of state machine special [[Event|Events]] should be used, like `onStateWasSet` and `onTimeout`.
+`onStateWasSet` is an event triggered every time context enters new state.
+`onTimeout` requires some kind of cron job, that periodically checks for expired timeouts and triggers them.

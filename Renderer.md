@@ -14,3 +14,7 @@ Renderer also supports [Graphviz](http://graphviz.org/) to render graph as PNG o
     $pathToPNGFile = $renderer->png('graph.png');
     $pathToSVGFile = $renderer->svg('graph.svg');
 ```
+
+## Comments
+
+Comment attribute in states and events can be rendered only in SVG as node/edge tooltip visible when mouse cursor hovers over element.

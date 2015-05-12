@@ -46,7 +46,7 @@ public function store(PayloadInterface $payload)
 
 ## Timeout handler
 
-All `onTimeOut` events must store their expiration date - this happens in Timeout handlers.
+All `onTimeout` events must store their expiration date - this happens in Timeout handlers.
 All timeout handlers must implement `TimeoutHandlerInterface`.
 
 To get all timeouts that need to be executed, `getExpired` method is called.

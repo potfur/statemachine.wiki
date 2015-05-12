@@ -6,8 +6,9 @@ Each state can be treated moment, place when state machine awaits certain action
 States are described as set of properties, but the most important is unique name - it identifies state in whole [[schema|Schema]]. 
 Other properties are:
 
- * [[events|Events]] - that are actions that will move context to different state,
- * [[flags|#Flags]] - markers, values that can be carried by [[payload|Payload]] trough whole process
+ * `events` - collection of [[events|Events]] - that are actions that will move context to different state,
+ * `flags` - collection of [[flags|#Flags]] - markers, values that can be carried by [[payload|Payload]] trough whole process
+ * `comment` a string, [[comment|Renderer#comment]] - optional string attribute that can contain description etc.
 
 When context moves to next state - its name is passed to payload and if context subject implements `StateAwareInterface` also to it.
 Moving to next state - changes its name in payload.
