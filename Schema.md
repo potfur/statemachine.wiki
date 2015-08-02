@@ -13,10 +13,10 @@ By default:
  * red are `errorState` paths/edges,
  * small blue text in states are `flags`
 
-![](https://github.com/potfur/statemachine/wiki/schema.png)
+![](https://github.com/potfur/statemachine/wiki/schema_order.png)
 
 ```php
-$schema [
+$schema = [
     'name' => 'testSchema',
     'subjectClass' => '\stdClass',
     'initialState' => 'new',
@@ -66,7 +66,7 @@ $schema [
                     'targetState' => 'canceledByShop',
                 ],
                 [
-                    'name' => 'onTimeout',
+                    'name' => \StateMachine\Process::ON_TIME_OUT,
                     'timeout' => new \DateInterval('P14D'),
                     'targetState' => 'canceledByShop',
                 ]
@@ -86,7 +86,7 @@ $schema [
             'name' => 'shipped',
             'events' => [
                 [
-                    'name' => 'onTimeout',
+                    'name' => \StateMachine\Process::ON_TIME_OUT,
                     'timeout' => new \DateInterval('P31D'),
                     'targetState' => 'finished',
                 ],
